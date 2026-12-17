@@ -665,6 +665,15 @@ def render_html(data: dict) -> str:
       font-size: 0.85rem;
       color: var(--muted);
     }}
+    .findings-list {{
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }}
+    .findings-list li {{
+      color: var(--text);
+    }}
 
     .section {{
       margin-bottom: 36px;
@@ -823,6 +832,18 @@ def render_html(data: dict) -> str:
         <div class="kpi-label">10-Year Projection</div>
         <div class="kpi-value">{proj_kpi}</div>
         <div class="kpi-sub">{proj_sub}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Key Findings</h2>
+      <div class="card">
+        <ul class="findings-list">
+          <li><strong>{story.growth_multiple:.1f}× nominal growth:</strong> World nominal GDP rose from {trillions(story.start_usd)} in {story.start_year} to {trillions(story.end_usd)} in {story.end_year}.</li>
+          <li><strong>2015 was a dollar year, not a recession:</strong> Current-dollar World GDP fell {abs(fx_2015.nominal_change_pct):.1f}% in 2015, while constant 2015 dollars grew +{fx_2015.real_change_pct:.1f}%. By contrast, 2009 and 2020 fell in both current and constant dollars, marking real contractions.</li>
+          <li><strong>China's rise:</strong> China grew from {story.china_share_1990_pct:.1f}% of U.S. GDP in 1990 to {story.china_share_latest_pct:.1f}% in {story.latest_year}, passing Japan in {story.china_passes_japan_year}.</li>
+          <li><strong>ARIMA{backtest.order} forecast:</strong> Expanding one-step backtests (2013–{story.end_year}) achieved {backtest.arima_mape:.3f}% MAPE, beating the previous-year naive baseline ({backtest.naive_mape:.3f}%). The {projection.years[-1] if projection is not None else 2035} median projection is {proj_kpi} ({proj_sub}).</li>
+        </ul>
       </div>
     </section>
 
