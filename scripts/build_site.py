@@ -966,8 +966,10 @@ def render_html(data: dict) -> str:
         plots.forEach(function (el) {{
           var chartId = el.layout && el.layout.meta && el.layout.meta.chart_id;
           var isRanking = chartId === "gdp-latest-ranking";
+          var containerWidth = el.parentElement ? Math.floor(el.parentElement.clientWidth) : 0;
 
           var update = {{
+            autosize: true,
             paper_bgcolor: "rgba(0,0,0,0)",
             plot_bgcolor: "rgba(0,0,0,0)",
             dragmode: isTouch ? false : "zoom",
@@ -984,6 +986,10 @@ def render_html(data: dict) -> str:
             "hoverlabel.bordercolor": boxBorder,
             "hoverlabel.font.color": textColor
           }};
+
+          if (containerWidth > 0) {{
+            update.width = containerWidth;
+          }}
 
           if (mobile) {{
             update["margin.l"] = isRanking ? 105 : 46;
@@ -1053,10 +1059,21 @@ def render_html(data: dict) -> str:
       }}
 
       var resizeTimer = null;
-      window.addEventListener("resize", function () {{
+      function scheduleSync() {{
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(syncPlotlyCharts, 150);
-      }});
+      }}
+      window.addEventListener("resize", scheduleSync);
+      window.addEventListener("orientationchange", scheduleSync);
+      if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {{
+        window.screen.orientation.addEventListener("change", scheduleSync);
+      }}
+      if (typeof ResizeObserver !== "undefined") {{
+        var ro = new ResizeObserver(scheduleSync);
+        document.querySelectorAll(".chart-wrap").forEach(function (wrap) {{
+          ro.observe(wrap);
+        }});
+      }}
 
       window.addEventListener("load", syncPlotlyCharts);
     }})();
