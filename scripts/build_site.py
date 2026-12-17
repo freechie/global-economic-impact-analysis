@@ -887,14 +887,17 @@ def render_html(data: dict) -> str:
           licensed under <a href="https://datacatalog.worldbank.org/public-licenses#cc-by" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.
           Normalization drops invalid or nonpositive rows and flags World Bank aggregate regions so country rankings remain strictly sovereign/territorial.
         </p>
-        <p style="margin-bottom: 0;">
+        <p>
           <strong>Scope:</strong> These charts describe historical macroeconomic series and a univariate log-ARIMA baseline. They cannot measure the causal effect of a specific event, which requires a causal design.
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>About &amp; Credits:</strong> Data wrangling, modeling, and interactive visualization created by <strong>John Molina</strong>. Inspired by a data science final project examining market movements during the COVID-19 pandemic, expanded here to explore a broader view of global economic and financial markets.
         </p>
       </div>
     </section>
 
     <footer class="footer">
-      <span>Code: MIT License · Data: World Bank CC BY 4.0</span>
+      <span>Created by John Molina · Code: MIT License · Data: World Bank CC BY 4.0</span>
       <span><a href="{GITHUB_URL}" target="_blank" rel="noopener noreferrer">View source &amp; Jupyter notebook on GitHub ↗</a></span>
     </footer>
   </main>
@@ -941,7 +944,10 @@ def render_html(data: dict) -> str:
             "yaxis.gridcolor": gridColor,
             "yaxis.linecolor": gridColor,
             "yaxis.zerolinecolor": zeroColor,
-            "legend.font.color": textColor
+            "legend.font.color": textColor,
+            "hoverlabel.bgcolor": dark ? "#161b22" : "#ffffff",
+            "hoverlabel.bordercolor": boxBorder,
+            "hoverlabel.font.color": textColor
           }};
 
           if (mobile) {{

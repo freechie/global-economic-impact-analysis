@@ -47,3 +47,4 @@ data/processed/
 
 artifacts/verify-gdp-analysis/
 .cursor/
+.vercel
