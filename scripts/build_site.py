@@ -56,6 +56,7 @@ def disclose(
         autosize=True,
         height=height,
         hovermode=hovermode,
+        hoverdistance=30,
         font={"family": "Google Sans, -apple-system, BlinkMacSystemFont, sans-serif"},
         margin={"t": 28, "r": 24, "b": 48, "l": 64},
         meta={
@@ -428,6 +429,8 @@ def render_html(data: dict) -> str:
     plotly_config = {
         "responsive": True,
         "displaylogo": False,
+        "scrollZoom": False,
+        "doubleClick": "reset",
         "modeBarButtonsToRemove": ["lasso2d", "select2d"],
     }
 
@@ -713,6 +716,15 @@ def render_html(data: dict) -> str:
       width: 100%;
       min-width: 0;
       overflow: hidden;
+      touch-action: pan-y;
+    }}
+    .chart-wrap .js-plotly-plot {{
+      touch-action: pan-y;
+    }}
+    @media (pointer: coarse) {{
+      .modebar-btn {{
+        padding: 4px 6px !important;
+      }}
     }}
     .card-note {{
       margin: 10px 0 0;
@@ -808,7 +820,7 @@ def render_html(data: dict) -> str:
         output contractions (2009, 2020) from exchange-rate artifacts (2015).
       </p>
       <p class="tip">
-        <strong>Interactive charts:</strong> Hover any series for exact values, drag to zoom, click legend items to toggle series, and double-click a chart to reset.
+        <strong>Interactive charts:</strong> Hover or tap any series for exact values, click or tap legend items to toggle series, and double-tap or double-click a chart to reset.
       </p>
     </section>
 
@@ -942,6 +954,7 @@ def render_html(data: dict) -> str:
         if (typeof Plotly === "undefined") return;
         var dark = currentTheme() === "dark";
         var mobile = window.innerWidth < 640;
+        var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || mobile;
 
         var textColor = dark ? "#e6edf3" : "#1f2328";
         var gridColor = dark ? "#21262d" : "#ebf0f4";
@@ -957,6 +970,7 @@ def render_html(data: dict) -> str:
           var update = {{
             paper_bgcolor: "rgba(0,0,0,0)",
             plot_bgcolor: "rgba(0,0,0,0)",
+            dragmode: isTouch ? false : "zoom",
             "font.family": "Google Sans, -apple-system, BlinkMacSystemFont, sans-serif",
             "font.color": textColor,
             "xaxis.gridcolor": gridColor,
