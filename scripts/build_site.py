@@ -472,6 +472,7 @@ def render_html(data: dict) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Global Economic Impact Analysis — Interactive Report</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="description" content="Interactive World Bank GDP analysis (1960–2025) comparing nominal vs. constant 2015 USD, country trajectories, and ARIMA(1,1,1) projections." />
   <script>
     (function () {{
