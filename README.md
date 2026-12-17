@@ -55,5 +55,5 @@ uv run jupyter lab "Global Economic Impact Analysis.ipynb"
 ## Data, Credits & License
 
 - **Data:** `load_analysis_bundle()` reads `data/profiles/public-demo` (override with `GEIA_DATA_DIR`; see [`data/README.md`](data/README.md)). Public extracts in `data/open/world-bank` come from World Bank Open Data ([current US$](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) and [constant 2015 US$](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD)), licensed under [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by).
-- **Credits:** Data wrangling, modeling, and interactive visualization by **John Molina** (inspired by a data science final project on COVID-19 market movements).
+- **Credits:** Data wrangling, modeling, and interactive visualization by **John R. Molina** (inspired by a data science final project on COVID-19 market movements).
 - **License:** Code is [MIT](LICENSE); World Bank data remains CC BY 4.0.
