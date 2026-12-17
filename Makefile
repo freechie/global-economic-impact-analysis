@@ -1,6 +1,6 @@
 PYTHON ?= uv run python
 
-.PHONY: fetch notebook previews verify
+.PHONY: fetch notebook previews site verify
 
 verify: notebook
 	$(PYTHON) -m pytest -q
@@ -11,6 +11,9 @@ notebook:
 
 previews: notebook
 	$(PYTHON) scripts/generate_previews.py
+
+site:
+	$(PYTHON) scripts/build_site.py
 
 fetch:
 	$(PYTHON) scripts/fetch_world_bank_gdp.py
